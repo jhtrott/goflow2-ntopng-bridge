@@ -1,0 +1,12 @@
+services:
+  bridge:
+    build: .
+    image: goflow2-ntopng-bridge:local
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 15s
+    environment:
+      ZMQ_SOURCE_ID: "${ZMQ_SOURCE_ID:-1}"
+    ports:
+      - "${BRIDGE_BIND_IP:-127.0.0.1}:${NETFLOW_HOST_PORT:-12055}:2055/udp"
+      - "${BRIDGE_BIND_IP:-127.0.0.1}:${ZMQ_HOST_PORT:-1235}:1235/tcp"
