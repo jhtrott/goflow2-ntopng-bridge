@@ -4,7 +4,7 @@ RUN CGO_ENABLED=0 GOBIN=/out go install "github.com/netsampler/goflow2/v2/cmd/go
 
 FROM debian:bookworm-slim
 LABEL org.opencontainers.image.source="https://github.com/jhtrott/goflow2-ntopng-bridge"
-RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-zmq \
+RUN apt-get update && apt-get install -y --no-install-recommends netbase python3 python3-zmq \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=collector /out/goflow2 /usr/local/bin/goflow2

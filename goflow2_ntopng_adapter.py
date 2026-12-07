@@ -13,7 +13,7 @@ import struct
 import sys
 
 HEADER = struct.Struct("!16sBBHI")
-PROTOCOLS = {"ICMP": 1, "TCP": 6, "UDP": 17, "IPv6-ICMP": 58, "ICMPV6": 58}
+PROTOCOLS = {"ICMP": 1, "IGMP": 2, "TCP": 6, "UDP": 17, "IPV6-ICMP": 58, "ICMPV6": 58}
 OPTIONAL_NUMERIC = {
     "in_if": "10", "out_if": "14", "src_as": "16", "dst_as": "17",
     "tcp_flags": "6", "ip_tos": "5", "src_vlan": "58",

@@ -1,6 +1,7 @@
 import io
 import json
 import unittest
+from unittest.mock import patch
 
 from goflow2_ntopng_adapter import HEADER, decode_records, frames_for, map_flow
 
@@ -32,6 +33,12 @@ class AdapterTests(unittest.TestCase):
         values = list(decode_records(io.StringIO(record + record + " junk\n" + record + "\n")))
         self.assertEqual([item for item, err in values if err is None], [self.record] * 3)
         self.assertIsInstance(values[2][1], json.JSONDecodeError)
+
+    def test_igmp_without_system_protocol_database(self):
+        with patch("goflow2_ntopng_adapter.socket.getprotobyname", side_effect=OSError) as lookup:
+            for protocol in ("IGMP", "igmp", "2", 2):
+                self.assertEqual(map_flow(dict(self.record, proto=protocol))["4"], 2)
+            lookup.assert_not_called()
 
     def test_ipv6_and_explicit_sampling(self):
         flow = map_flow(dict(self.record, src_addr="2001:db8::1",
