@@ -4,6 +4,11 @@ services:
     image: goflow2-ntopng-bridge:local
     init: true
     restart: unless-stopped
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
     stop_grace_period: 15s
     environment:
       ZMQ_SOURCE_ID: "${ZMQ_SOURCE_ID:-1}"
